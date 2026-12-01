@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173f35"><meta name="description" content="Interactive personal carbon footprint calculator and sustainability dashboard.">
+<title>EcoTrack | Carbon Footprint Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#"><span class="brand-mark">✳</span> EcoTrack</a>
+  <nav><a href="#calculator">Calculator</a><a href="#dashboard">Dashboard</a><a href="#insights">Insights</a></nav>
+  <div class="header-right"><span class="live-dot"></span><span>Personal footprint</span></div>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> YOUR EVERYDAY IMPACT</div>
+    <h1>Live lighter.<br><em>Leave more</em><br>for tomorrow.</h1>
+    <p>Turn everyday choices into clear insights. Estimate your carbon footprint, explore your impact, and find small changes that make a difference.</p>
+    <a class="button dark-button" href="#calculator">Calculate my footprint <span>↘</span></a>
+    <div class="hero-note"><div class="mini-icons"><span>✦</span><span>♧</span><span>↗</span></div><div><strong>One planet. Every choice counts.</strong><small>Start with what you can change.</small></div></div>
+  </div>
+  <div class="hero-art">
+    <div class="art-top"><span>EARTH<br><strong>IN BALANCE</strong></span><span class="art-circle">↗</span></div>
+    <div class="sun"></div><div class="mountain back"></div><div class="mountain mid"></div><div class="hill front"></div>
+    <div class="art-tree tree-a"><i></i><b></b></div><div class="art-tree tree-b"><i></i><b></b></div>
+    <div class="art-caption"><strong>Make your impact</strong><br>measurable.</div>
+  </div>
+</section>
+
+<section class="section" id="calculator">
+  <div class="section-head"><div><div class="eyebrow">01 / YOUR LIFESTYLE</div><h2>Build your footprint</h2></div><p>Use your typical monthly activity. Change any value and calculate to update your dashboard.</p></div>
+  <form id="footprint-form">
+    <div class="inputs-grid">
+      <article class="input-card"><div class="card-head"><div class="icon-bubble">⚡</div><div><h3>Home energy</h3><small>Electricity</small></div><span class="number">01</span></div>
+        <label for="electricity">Monthly electricity</label><div class="unit-input"><input id="electricity" type="number" min="0" max="100000" step="1" value="150"><span>kWh</span></div><p class="field-hint">Find this on your power bill.</p>
+      </article>
+      <article class="input-card"><div class="card-head"><div class="icon-bubble">🚙</div><div><h3>Private travel</h3><small>Car & motorbike</small></div><span class="number">02</span></div>
+        <label for="car">Car / taxi distance</label><div class="unit-input"><input id="car" type="number" min="0" max="100000" step="1" value="200"><span>km</span></div>
+        <label for="bike">Motorbike / scooter</label><div class="unit-input"><input id="bike" type="number" min="0" max="100000" step="1" value="250"><span>km</span></div>
+      </article>
+      <article class="input-card"><div class="card-head"><div class="icon-bubble">🚆</div><div><h3>Public travel</h3><small>Bus & train</small></div><span class="number">03</span></div>
+        <label for="bus">Monthly distance</label><div class="unit-input"><input id="bus" type="number" min="0" max="100000" step="1" value="100"><span>km</span></div><p class="field-hint">Enter combined bus and train distance.</p>
+      </article>
+      <article class="input-card"><div class="card-head"><div class="icon-bubble">🔥</div><div><h3>Cooking fuel</h3><small>LPG consumption</small></div><span class="number">04</span></div>
+        <label for="lpg">LPG used monthly</label><div class="unit-input"><input id="lpg" type="number" min="0" max="1000" step="0.1" value="7.1"><span>kg</span></div><p class="field-hint">14.2 kg cylinder = 14.2 kg LPG.</p>
+      </article>
+      <article class="input-card"><div class="card-head"><div class="icon-bubble">🥬</div><div><h3>Food habits</h3><small>Typical diet</small></div><span class="number">05</span></div>
+        <label for="diet">Your usual diet</label><select id="diet"><option value="5.5">Mostly plant-based</option><option value="9.5" selected>Mixed diet</option><option value="14">Meat-heavy</option></select><p class="field-hint">Simplified food-related estimate per month.</p>
+      </article>
+      <article class="input-card"><div class="card-head"><div class="icon-bubble">🛍️</div><div><h3>Shopping</h3><small>Goods & clothing</small></div><span class="number">06</span></div>
+        <label for="shopping">Purchase frequency</label><select id="shopping"><option value="8">Low — buy only when needed</option><option value="20" selected>Average — occasional</option><option value="42">High — frequent</option></select><p class="field-hint">Broad estimate for new goods and clothes.</p>
+      </article>
+    </div>
+    <div class="form-bottom"><div class="goal-control"><label for="goal">My monthly reduction goal</label><div class="goal-input"><input id="goal" type="number" min="1" max="90" value="10"><span>% less</span></div></div>
+      <div class="actions"><button class="button dark-button" type="submit">Update dashboard <span>↗</span></button><button class="text-button" type="reset">Reset inputs</button></div>
+    </div>
+  </form>
+</section>
+
+<section class="section dashboard" id="dashboard">
+  <div class="section-head"><div><div class="eyebrow">02 / YOUR RESULTS</div><h2>Your impact dashboard</h2></div><div class="updated-pill"><span class="live-dot"></span> Based on your inputs</div></div>
+  <div class="metric-grid">
+    <article class="metric-card primary-metric"><div class="metric-label">Monthly carbon footprint <span>↗</span></div><div class="metric-value"><strong id="monthly">—</strong><small>kg CO₂e</small></div><div class="metric-foot"><span class="metric-dot"></span><span id="monthly-status">Update your inputs to calculate</span></div></article>
+    <article class="metric-card"><div class="metric-label">Annual estimate <span>↗</span></div><div class="metric-value"><strong id="annual">—</strong><small>tonnes CO₂e</small></div><div class="metric-foot">Projected from monthly activity</div></article>
+    <article class="metric-card"><div class="metric-label">Daily average <span>↗</span></div><div class="metric-value"><strong id="daily">—</strong><small>kg CO₂e</small></div><div class="metric-foot">Your estimated daily impact</div></article>
+    <article class="metric-card"><div class="metric-label">Reduction target <span>↗</span></div><div class="metric-value"><strong id="target">—</strong><small>kg / month</small></div><div class="metric-foot"><span id="target-caption">Based on your selected goal</span></div></article>
+  </div>
+  <div class="charts-grid">
+    <article class="chart-card"><div class="chart-head"><div><h3>Emissions by activity</h3><p>Monthly contribution · kg CO₂e</p></div><span class="chart-tag">Breakdown</span></div><div class="donut-layout"><div class="donut-wrap"><canvas id="donut" aria-label="Doughnut chart showing emissions by activity"></canvas><div class="donut-center"><strong id="donut-total">—</strong><span>kg / month</span></div></div><div id="legend" class="legend"></div></div></article>
+    <article class="chart-card"><div class="chart-head"><div><h3>Activity comparison</h3><p>Which activity contributes most?</p></div><span class="chart-tag">Ranked</span></div><canvas id="bars" class="bar-chart" aria-label="Bar chart comparing emissions by activity"></canvas></article>
+    <article class="chart-card wide-chart"><div class="chart-head"><div><h3>12-month footprint outlook</h3><p>Monthly estimate and your reduction target</p></div><span class="chart-tag">Projection</span></div><canvas id="projection" class="projection-chart" aria-label="Chart showing projected monthly emissions and reduction target"></canvas><div class="projection-foot"><span><i class="key monthly-key"></i>Current estimate</span><span><i class="key annual-key"></i>Reduction goal</span></div></article>
+  </div>
+  <div class="goal-panel"><div class="goal-copy"><div class="goal-icon">♧</div><div><span class="eyebrow">YOUR NEXT MILESTONE</span><h3>Make room for a smaller footprint.</h3><p id="goal-message">Your reduction goal will appear here after calculation.</p></div></div><div class="goal-progress"><div class="progress-label"><span>Monthly reduction target</span><strong id="goal-percent">10%</strong></div><div class="progress-track"><span id="progress-fill"></span></div><div class="progress-bottom"><span>Current estimate</span><strong id="goal-value">— kg CO₂e to reduce</strong></div></div></div>
+</section>
+
+<section class="section insights" id="insights"><div class="section-head"><div><div class="eyebrow">03 / TAKE ACTION</div><h2>Insights that matter</h2></div><p>Suggestions are generated from your highest-emission activities.</p></div>
+  <div class="insight-grid"><article class="insight-card insight-feature"><div class="insight-icon">✦</div><span class="insight-kicker">YOUR BIGGEST OPPORTUNITY</span><h3 id="top-title">Your main impact area</h3><p id="top-description">Calculate your footprint to see a personalized suggestion.</p><span class="insight-bottom">Start here <span>↗</span></span></article>
+  <article class="insight-card"><div class="insight-icon light">↘</div><span class="insight-kicker">A SIMPLE HABIT</span><h3 id="habit-title">One small change</h3><p id="habit-description">Try a practical action that fits your lifestyle.</p></article>
+  <article class="insight-card"><div class="insight-icon light">◎</div><span class="insight-kicker">YOUR ESTIMATE</span><h3 id="estimate-title">Understand the numbers</h3><p id="estimate-description">Your estimate uses approximate emission factors and broad lifestyle averages.</p></article></div>
+</section>
+<section class="closing" id="learn"><div><span class="eyebrow">A BETTER TOMORROW STARTS TODAY</span><h2>Awareness is the<br><em>first green step.</em></h2></div><p>Carbon footprint estimates are not about perfection. They help you see where your everyday choices connect to the planet—and where a realistic change can begin.</p></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">✳</span> EcoTrack</a><span>Designed for a greener tomorrow.</span><span>Educational estimate · No data uploaded</span></footer>
+<script src="script.js"></script>
+</body></html>
